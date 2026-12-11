@@ -47,7 +47,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
 
-      - name: Bump version and tag
+      - name: Prepare local release commit and tag
         run: ./bump_version_and_tag.sh
 
       - name: Build with PyInstaller
@@ -58,19 +58,21 @@ jobs:
         run: |
           cd dist
           zip -r MiniPlayer.zip MiniPlayer
+          unzip -t MiniPlayer.zip
         shell: bash
 
-      - name: Get version
-        id: get_version
+      - name: Publish release commit and tag
+        id: publish
         run: |
-          VERSION=$(python -c "import importlib.util; spec = importlib.util.spec_from_file_location('miniplayer', 'src/miniplayer/__init__.py'); miniplayer = importlib.util.module_from_spec(spec); spec.loader.exec_module(miniplayer); print(getattr(miniplayer, '__version__', '0.0.0'))")
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          tag=$(git describe --tags --exact-match HEAD)
+          git push --atomic origin "$(git symbolic-ref HEAD)" "refs/tags/$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Create Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
-          tag_name: v${{ steps.get_version.outputs.version }}
-          name: Mini Player v${{ steps.get_version.outputs.version }}
+          tag_name: ${{ steps.publish.outputs.tag }}
+          name: Mini Player ${{ steps.publish.outputs.tag }}
           body: 'Automated release from main branch.'
           files: dist/MiniPlayer.zip
         env:
