@@ -46,7 +46,7 @@ python -m miniplayer.app
 This usually means there's a circular import or a missing dependency. Check that:
 
 1. You're not creating circular imports between modules
-2. All required packages are installed with `pip install -r requirements.txt`
+2. The project and its dependencies are installed with `python -m pip install .` from the repository root in your virtual environment.
 
 ## PyQt6-related errors
 

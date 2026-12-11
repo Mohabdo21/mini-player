@@ -104,15 +104,14 @@ def get_icon_path(icon_name: str) -> Optional[str]:
     Returns:
         Absolute path to the icon, or None if not found
     """
+    asset_root = Path(__file__).resolve().parents[2]
     paths = [
         # System install locations
         f"/usr/share/icons/hicolor/scalable/apps/{icon_name}",
         f"/usr/share/icons/hicolor/48x48/apps/{icon_name}",
-        # Local development
-        os.path.join(
-            os.path.dirname(__file__), "..", "..", "icons", f"{icon_name}"
-        ),
-        os.path.join(os.path.dirname(__file__), "..", "..", f"{icon_name}"),
+        # Source tree, installed package, or extracted PyInstaller bundle
+        str(asset_root / "icons" / icon_name),
+        str(asset_root / icon_name),
         # Flatpak/Snap locations
         f"/usr/share/{icon_name}",
     ]

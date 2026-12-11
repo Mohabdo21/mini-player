@@ -24,7 +24,7 @@
 
 ## 🛠️ Requirements
 
-- Python 3.8+
+- Python 3.10+
 - PyQt6
 - Mutagen (for metadata handling)
 
@@ -37,7 +37,9 @@
 ```bash
 git clone https://github.com/Mohabdo21/mini-player.git
 cd mini-player
-pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install .
 ```
 
 ### Run the Application
@@ -52,12 +54,15 @@ Alternatively, after installation:
 mini-player
 ```
 
+Contributors can run the repository hooks separately with
+`uvx pre-commit run --all-files`.
+
 ### Building Executable
 
-To create a standalone executable:
+To reproduce the release build with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-pyinstaller app.spec
+uv run --python 3.15 --locked --group build pyinstaller app.spec
 ```
 
 This will generate a `dist` folder containing the executable. You can run it directly:
@@ -81,7 +86,7 @@ mini-player/
 ├── LICENSE                # License file
 ├── pyproject.toml         # Project configuration
 ├── README.md              # Project documentation
-├── requirements.txt       # Dependencies
+├── uv.lock                # Resolved runtime and build dependencies
 ├── setup.py               # Setup script
 └── src/                   # Source code
     ├── __init__.py        # Package initialization
