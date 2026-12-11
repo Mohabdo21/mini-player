@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'src/**'
+      - 'main.py'
+      - 'mini-player.desktop'
+      - 'app.spec'
+      - 'pyproject.toml'
+      - 'setup.py'
+      - 'MANIFEST.in'
+      - 'uv.lock'
   workflow_dispatch:
 
 permissions:
@@ -55,7 +64,7 @@ jobs:
         id: get_version
         run: |
           VERSION=$(python -c "import importlib.util; spec = importlib.util.spec_from_file_location('miniplayer', 'src/miniplayer/__init__.py'); miniplayer = importlib.util.module_from_spec(spec); spec.loader.exec_module(miniplayer); print(getattr(miniplayer, '__version__', '0.0.0'))")
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Create Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
