@@ -16,7 +16,7 @@ repos:
 
   # 2 Security & Secret Scanning
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+    rev: v8.30.0
     hooks:
       - id: gitleaks
         args: [--verbose]
@@ -29,7 +29,7 @@ repos:
         args: [--line-length=79]
 
   - repo: https://github.com/PyCQA/isort
-    rev: 9.0.2
+    rev: 10.0.0b3
     hooks:
       - id: isort
         name: isort (python)
