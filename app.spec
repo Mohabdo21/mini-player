@@ -1,15 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 
-block_cipher = None
-
 a = Analysis(
     ["main.py"],
-    pathex=[],
-    binaries=[
-        ('/usr/lib/x86_64-linux-gnu/qt6/plugins/platforms/', 'qt6_plugins/platforms'),
-        ('/usr/lib/x86_64-linux-gnu/qt6/plugins/xcbglintegrations/', 'qt6_plugins/xcbglintegrations')
-	],
-    data=[
+    pathex=["src"],
+    binaries=[],
+    datas=[
         ("src/icons/*", "icons"),
         ("src/default_album.png", "."),
         ("mini-player.desktop", "."),
@@ -21,10 +16,9 @@ a = Analysis(
     excludes=[],
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
-    cipher=block_cipher,
     noarchive=False,
 )
-pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+pyz = PYZ(a.pure)
 
 exe = EXE(
     pyz,
